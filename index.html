@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#030305">
-  <meta name="description" content="Siyah fonda yavaşça sallanan beyaz zambak ve orkide demetleri.">
-  <title>Beyaz Çiçekler</title>
+  <meta name="description" content="Sheymaxdeveci — siyah fonda yavaşça sallanan beyaz çiçekler.">
+  <title>Sheymaxdeveci</title>
   <style>
     :root {
       color-scheme: dark;
@@ -33,7 +33,6 @@
       overflow-x: auto;
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
@@ -64,6 +63,7 @@
       height: min(94svh, 975px);
       overflow: hidden;
       isolation: isolate;
+      --flower-position: 77% 50%;
     }
 
     .bouquet-photo,
@@ -73,7 +73,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 77% 50%;
+      object-position: var(--flower-position);
       filter: brightness(1.05) contrast(1.03);
       will-change: transform;
     }
@@ -183,7 +183,6 @@
 
     @media (max-width: 520px) {
       .bouquet { width: 100vw; height: 92vh; height: 92svh; }
-      .stem { object-position: 76% center; }
       .swipe-cue { right: max(14px, env(safe-area-inset-right)); gap: 6px; font-size: 12px; }
       .swipe-cue svg { width: 18px; height: 18px; }
     }
@@ -198,26 +197,7 @@
   </style>
 </head>
 <body>
-  <main class="gallery" id="gallery" aria-label="Çiçekler">
-    <section class="scene" aria-label="Beyaz zambak demeti">
-      <div class="bouquet" aria-hidden="true">
-        <img class="bouquet-photo" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
-        <img class="stem stem--left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
-        <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-        <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-        <img class="stem stem--right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-      </div>
-    </section>
-    <section class="scene" aria-label="Beyaz orkide demeti">
-      <div class="bouquet" aria-hidden="true">
-        <img class="bouquet-photo" src="https://images.unsplash.com/photo-1648065611455-6774225ef654?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
-        <img class="stem stem--left" src="https://images.unsplash.com/photo-1648065611455-6774225ef654?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
-        <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1648065611455-6774225ef654?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
-        <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1648065611455-6774225ef654?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
-        <img class="stem stem--right" src="https://images.unsplash.com/photo-1648065611455-6774225ef654?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
-      </div>
-    </section>
-  </main>
+  <main class="gallery" id="gallery" aria-label="Çiçekler"></main>
   <div class="swipe-cue" id="swipeCue" aria-hidden="true">
     <span>Yana kaydır</span>
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -226,27 +206,92 @@
   </div>
   <script>
     (() => {
+      const flowers = [
+        { name: 'Beyaz zambak demeti', photo: 'photo-1779825873878-defdaa45f0a9', position: '77% 50%' },
+        { name: 'Beyaz orkide demeti', photo: 'photo-1648065611455-6774225ef654', position: '77% 50%' },
+        { name: 'Beyaz gül demeti', photo: 'photo-1617644999438-483ad484e28c', position: '90% 50%' },
+        { name: 'Beyaz şakayık', photo: 'photo-1782677474933-1768e28cafbe', position: '100% 50%' },
+        { name: 'Beyaz manolya', photo: 'photo-1774481082845-0c0c5d5cf5b5', position: '88% 50%' },
+        { name: 'Beyaz lale demeti', photo: 'photo-1619338234548-79a5d5324949', position: '87% 50%' }
+      ];
       const gallery = document.getElementById('gallery');
       const cue = document.getElementById('swipeCue');
-      let cueHideTimer;
+      const motionLayers = ['stem--left', 'stem--middle-left', 'stem--middle-right', 'stem--right'];
+      let currentPhysicalPage = 1;
+      let ready = false;
+      let settleTimer;
+      let cueShowTimer;
       let cueDismissTimer;
 
+      const makeScene = (flower, logicalIndex, isClone = false) => {
+        const scene = document.createElement('section');
+        scene.className = 'scene';
+        scene.setAttribute('aria-label', flower.name);
+        scene.dataset.logicalIndex = String(logicalIndex);
+        if (isClone) scene.setAttribute('aria-hidden', 'true');
+
+        const bouquet = document.createElement('div');
+        bouquet.className = 'bouquet';
+        bouquet.style.setProperty('--flower-position', flower.position);
+        const source = `https://images.unsplash.com/${flower.photo}?auto=format&fit=crop&fm=jpg&q=88&w=1600`;
+        const layers = ['bouquet-photo', ...motionLayers];
+
+        layers.forEach((layer, index) => {
+          const image = document.createElement('img');
+          image.className = layer === 'bouquet-photo' ? layer : `stem ${layer}`;
+          image.src = source;
+          image.alt = '';
+          image.decoding = 'async';
+          image.loading = 'eager';
+          if (index === 0 && logicalIndex === 0 && !isClone) image.fetchPriority = 'high';
+          bouquet.append(image);
+        });
+
+        scene.append(bouquet);
+        return scene;
+      };
+
+      const lastIndex = flowers.length - 1;
+      gallery.append(makeScene(flowers[lastIndex], lastIndex, true));
+      flowers.forEach((flower, index) => gallery.append(makeScene(flower, index)));
+      gallery.append(makeScene(flowers[0], 0, true));
+
       const hideCue = () => {
-        clearTimeout(cueHideTimer);
+        clearTimeout(cueShowTimer);
         clearTimeout(cueDismissTimer);
         cue.classList.add('is-hiding');
         cue.classList.remove('is-visible');
       };
 
-      cueHideTimer = window.setTimeout(() => {
-        if (gallery.scrollLeft > gallery.clientWidth * 0.5) return;
-        cue.classList.remove('is-hiding');
-        cue.classList.add('is-visible');
-        cueDismissTimer = window.setTimeout(hideCue, 4200);
-      }, 10000);
+      const resetCue = () => {
+        hideCue();
+        cueShowTimer = window.setTimeout(() => {
+          cue.classList.remove('is-hiding');
+          cue.classList.add('is-visible');
+          cueDismissTimer = window.setTimeout(hideCue, 4200);
+        }, 10000);
+      };
+
+      const settlePage = () => {
+        const width = gallery.clientWidth;
+        if (!width) return;
+        let physicalPage = Math.round(gallery.scrollLeft / width);
+        if (physicalPage === 0) {
+          physicalPage = flowers.length;
+          gallery.scrollLeft = width * physicalPage;
+        } else if (physicalPage === flowers.length + 1) {
+          physicalPage = 1;
+          gallery.scrollLeft = width * physicalPage;
+        }
+        currentPhysicalPage = physicalPage;
+        resetCue();
+      };
 
       gallery.addEventListener('scroll', () => {
-        if (gallery.scrollLeft > gallery.clientWidth * 0.25) hideCue();
+        if (!ready) return;
+        hideCue();
+        clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settlePage, 180);
       }, { passive: true });
 
       window.addEventListener('keydown', (event) => {
@@ -254,13 +299,23 @@
         event.preventDefault();
         hideCue();
         const direction = event.key === 'ArrowRight' ? 1 : -1;
-        const nextLeft = Math.max(0, Math.min(gallery.scrollWidth - gallery.clientWidth, gallery.scrollLeft + direction * gallery.clientWidth));
-        gallery.scrollTo({ left: nextLeft, behavior: 'smooth' });
+        const nextPage = Math.max(0, Math.min(flowers.length + 1, currentPhysicalPage + direction));
+        gallery.scrollTo({ left: nextPage * gallery.clientWidth, behavior: 'smooth' });
+      });
+
+      window.addEventListener('resize', () => {
+        gallery.scrollLeft = currentPhysicalPage * gallery.clientWidth;
+        resetCue();
+      });
+
+      window.requestAnimationFrame(() => {
+        currentPhysicalPage = 1;
+        gallery.scrollLeft = gallery.clientWidth;
+        ready = true;
+        resetCue();
       });
     })();
   </script>
 </body>
 </html>
-
-
 
