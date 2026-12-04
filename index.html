@@ -63,6 +63,8 @@
       height: min(94svh, 975px);
       overflow: hidden;
       isolation: isolate;
+      transform: scale(var(--flower-zoom, 1));
+      transform-origin: center bottom;
       --flower-position: 77% 50%;
     }
 
@@ -209,10 +211,10 @@
       const flowers = [
         { name: 'Beyaz zambak demeti', photo: 'photo-1779825873878-defdaa45f0a9', position: '77% 50%' },
         { name: 'Beyaz orkide demeti', photo: 'photo-1648065611455-6774225ef654', position: '77% 50%' },
-        { name: 'Beyaz gül demeti', photo: 'photo-1617644999438-483ad484e28c', position: '90% 50%' },
+        { name: 'Beyaz gül demeti', photo: 'photo-1617644999438-483ad484e28c', position: '90% 50%', zoom: 1.45 },
         { name: 'Beyaz şakayık', photo: 'photo-1782677474933-1768e28cafbe', position: '100% 50%' },
-        { name: 'Beyaz manolya', photo: 'photo-1774481082845-0c0c5d5cf5b5', position: '88% 50%' },
-        { name: 'Beyaz lale demeti', photo: 'photo-1619338234548-79a5d5324949', position: '87% 50%' }
+        { name: 'Beyaz manolya', photo: 'photo-1774481082845-0c0c5d5cf5b5', position: '88% 50%', zoom: 1.4 },
+        { name: 'Beyaz lale demeti', photo: 'photo-1619338234548-79a5d5324949', position: '87% 50%', zoom: 1.45 }
       ];
       const gallery = document.getElementById('gallery');
       const cue = document.getElementById('swipeCue');
@@ -233,6 +235,7 @@
         const bouquet = document.createElement('div');
         bouquet.className = 'bouquet';
         bouquet.style.setProperty('--flower-position', flower.position);
+        if (flower.zoom) bouquet.style.setProperty('--flower-zoom', String(flower.zoom));
         const source = `https://images.unsplash.com/${flower.photo}?auto=format&fit=crop&fm=jpg&q=88&w=1600`;
         const layers = ['bouquet-photo', ...motionLayers];
 
@@ -318,4 +321,5 @@
   </script>
 </body>
 </html>
+
 
