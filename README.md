@@ -1,21 +1,20 @@
-# Beyaz Zambak ve Orkide
+# Sheymaxdeveci
 
-Siyah fonda beyaz zambak ve orkide demetlerini gösteren iki kaydırılabilir, tek ekranlı görünüm. Çiçek katmanları yavaş ve kesintisiz biçimde farklı yönlerde sallanır. İlk açılıştan 10 saniye sonra sağ tarafta kısa süreli bir kaydırma işareti belirir. Dokunmatik ekranda yana kaydırabilir veya klavyedeki sağ/sol okları kullanabilirsin.
+Siyah fonda beyaz zambak, orkide, gül, şakayık, manolya ve lale görünümlerinden oluşan altı tam ekran çiçek sayfası. Çiçek katmanları yavaş ve kesintisiz biçimde farklı yönlerde hareket eder. Yeni sayfa açıldığında 10 saniye sonra sağda kısa süreli bir kaydırma işareti belirir. Mobilde yana kaydırabilir, bilgisayarda sağ/sol ok tuşlarını kullanabilirsin. Altıncı görünümden sonraki kaydırma ilkine döner.
 
-Fotoğraflar Unsplash üzerinden yüklendiğinden internet bağlantısı gerekir. [Zambak fotoğrafı](https://unsplash.com/photos/several-elegant-white-lilies-blooming-against-a-dark-background-3zKy3HDcoJo) Guillermo Ribbeck Vejar tarafından; [orkide fotoğrafı](https://unsplash.com/photos/a-bunch-of-white-flowers-on-a-black-background-R_CSYOVgUw8) Jan Kopřiva tarafından çekilmiştir. Her iki fotoğraf da Unsplash Lisansı ile sunulur.
+Fotoğraflar internet üzerinden Unsplash'tan yüklenir. Fotoğraf kaynakları: [zambak — Guillermo Ribbeck Vejar](https://unsplash.com/photos/several-elegant-white-lilies-blooming-against-a-dark-background-3zKy3HDcoJo), [orkide — Jan Kopřiva](https://unsplash.com/photos/a-bunch-of-white-flowers-on-a-black-background-R_CSYOVgUw8), [gül — Albina White](https://unsplash.com/photos/white-roses-in-black-background-g-DvTnpLp4w), [şakayık — Dat Tran](https://unsplash.com/photos/a-beautiful-white-peony-flower-against-a-dark-background-lD9zTsiybYs), [manolya — Bernd Dittrich](https://unsplash.com/photos/delicate-white-magnolia-flowers-bloom-against-dark-background-dF7IdcwnBVM) ve [beyaz laleler — Unsplash](https://unsplash.com/s/photos/white-tulips-black-background). Fotoğraflar Unsplash Lisansı ile sunulur.
 
-## Yerelde açma
+## Yerelde çalıştırma
 
-`index.html` dosyasını modern bir tarayıcıda açabilirsin. İstersen klasörü terminalde açıp yerel sunucu başlat:
+`index.html` dosyasını modern bir tarayıcıda açabilir veya klasörde şu komutu çalıştırabilirsin:
 
 ```sh
 python -m http.server 8000
 ```
 
-Ardından `http://localhost:8000` adresini aç.
+Sonra `http://localhost:8000` adresini aç.
 
-## Render ile yayımlama
+## Yayınlama
 
-Render, `main` dalındaki kök `index.html` dosyasını yayımlar. Yeni GitHub commit'leri otomatik olarak yayımlanır.
-
+Render, GitHub'daki `main` dalının kök `index.html` dosyasını yayımlar. Yeni commit'ler otomatik dağıtılır.
 
