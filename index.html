@@ -43,6 +43,7 @@
       isolation: isolate;
     }
 
+    .bouquet-photo,
     .stem {
       position: absolute;
       inset: 0;
@@ -50,9 +51,18 @@
       height: 100%;
       object-fit: cover;
       object-position: 77% 50%;
-      mix-blend-mode: screen;
       filter: brightness(1.05) contrast(1.03);
       will-change: transform;
+    }
+
+    .bouquet-photo {
+      z-index: 0;
+      mix-blend-mode: screen;
+    }
+
+    .stem {
+      opacity: 0.72;
+      mix-blend-mode: lighten;
     }
 
     .stem--left {
@@ -84,30 +94,30 @@
     }
 
     @keyframes breeze-left {
-      0%, 100% { transform: rotate(-0.75deg) translate3d(-1px, 0, 0); }
-      24% { transform: rotate(0.15deg) translate3d(0, 0, 0); }
-      52% { transform: rotate(1.15deg) translate3d(2px, -1px, 0); }
+      0%, 100% { transform: rotate(-0.45deg) translate3d(-1px, 0, 0); }
+      24% { transform: rotate(0.1deg) translate3d(0, 0, 0); }
+      52% { transform: rotate(0.75deg) translate3d(1px, 0, 0); }
       78% { transform: rotate(0.05deg) translate3d(0, 0, 0); }
     }
 
     @keyframes breeze-middle-left {
-      0%, 100% { transform: rotate(0.65deg) translate3d(1px, 0, 0); }
-      28% { transform: rotate(-0.4deg) translate3d(-1px, -1px, 0); }
-      56% { transform: rotate(-1.05deg) translate3d(-2px, 0, 0); }
+      0%, 100% { transform: rotate(0.4deg) translate3d(1px, 0, 0); }
+      28% { transform: rotate(-0.2deg) translate3d(0, -1px, 0); }
+      56% { transform: rotate(-0.7deg) translate3d(-1px, 0, 0); }
       82% { transform: rotate(0.05deg) translate3d(0, 0, 0); }
     }
 
     @keyframes breeze-middle-right {
-      0%, 100% { transform: rotate(-0.55deg) translate3d(-1px, 0, 0); }
-      31% { transform: rotate(0.65deg) translate3d(1px, -1px, 0); }
-      61% { transform: rotate(1.3deg) translate3d(2px, 0, 0); }
+      0%, 100% { transform: rotate(-0.35deg) translate3d(-1px, 0, 0); }
+      31% { transform: rotate(0.35deg) translate3d(0, -1px, 0); }
+      61% { transform: rotate(0.8deg) translate3d(1px, 0, 0); }
       84% { transform: rotate(0.1deg) translate3d(0, 0, 0); }
     }
 
     @keyframes breeze-right {
-      0%, 100% { transform: rotate(0.7deg) translate3d(1px, 0, 0); }
+      0%, 100% { transform: rotate(0.4deg) translate3d(1px, 0, 0); }
       26% { transform: rotate(0.05deg) translate3d(0, -1px, 0); }
-      53% { transform: rotate(-1.1deg) translate3d(-2px, 0, 0); }
+      53% { transform: rotate(-0.75deg) translate3d(-1px, 0, 0); }
       79% { transform: rotate(-0.2deg) translate3d(0, 0, 0); }
     }
 
@@ -131,6 +141,7 @@
 <body>
   <main aria-hidden="true">
     <div class="bouquet">
+      <img class="bouquet-photo" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
       <img class="stem stem--left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
       <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
       <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
