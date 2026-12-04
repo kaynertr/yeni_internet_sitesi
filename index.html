@@ -239,12 +239,15 @@
       };
 
       cueHideTimer = window.setTimeout(() => {
+        if (gallery.scrollLeft > gallery.clientWidth * 0.5) return;
         cue.classList.remove('is-hiding');
         cue.classList.add('is-visible');
         cueDismissTimer = window.setTimeout(hideCue, 4200);
       }, 10000);
 
-      gallery.addEventListener('scroll', hideCue, { passive: true, once: true });
+      gallery.addEventListener('scroll', () => {
+        if (gallery.scrollLeft > gallery.clientWidth * 0.25) hideCue();
+      }, { passive: true });
 
       window.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -258,4 +261,5 @@
   </script>
 </body>
 </html>
+
 
