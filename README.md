@@ -1,24 +1,20 @@
-# Beyaz Zambak
+# Beyaz Zambak Demeti
 
-Siyah zemin üzerinde gerçek bir beyaz zambak fotoğrafı ve kesintisiz, yavaş bir esinti animasyonu. Sayfada görünen metin veya kontrol yoktur. Fotoğrafın yüklenmesi için internet bağlantısı gerekir.
+Siyah fonda gerçek bir beyaz zambak demeti gösterir. Demetteki dört ayrı katman farklı hız ve yönde yavaşça hareket eder; sayfada yazı, menü veya kontrol yoktur. Fotoğraf Unsplash üzerinden yüklendiğinden internet bağlantısı gerekir.
 
-## Siteyi açma
+## Yerelde açma
 
-`index.html` dosyasını modern bir tarayıcıda aç. Zambak yavaş ve kesintisiz biçimde sallanır; sayfa telefon ve masaüstü ekranlarına uyum sağlar.
-
-### Render ile yayımlama
-
-Render statik site ayarları `main` dalındaki kök `index.html` dosyasını yayımlar. Her yeni commit otomatik olarak yeniden yayımlanır.
-
-Fotoğraf: [Pedro Vit / Unsplash](https://unsplash.com/photos/a-single-white-lily-with-a-dark-background-bVlqpaSADj8), Unsplash Lisansı.
-
-### Yerel çalıştırma
-
-İstersen klasörü bir terminalde açıp şu komutla yerel sunucu başlatabilirsin:
+`index.html` dosyasını modern bir tarayıcıda açabilirsin. İstersen klasörü terminalde açıp yerel sunucu başlat:
 
 ```sh
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Ardından `http://localhost:8000` adresini aç.
+
+## Render ile yayımlama
+
+Render, `main` dalındaki kök `index.html` ve `assets/` klasörünü kullanır. Yeni GitHub commit'leri otomatik olarak yayımlanır.
+
+Fotoğraf: [Guillermo Ribbeck Vejar / Unsplash](https://unsplash.com/photos/several-elegant-white-lilies-blooming-against-a-dark-background-3zKy3HDcoJo), Unsplash Lisansı.
 
