@@ -6,9 +6,9 @@ Siyah zemin üzerinde gerçek bir beyaz zambak fotoğrafı ve kesintisiz, yavaş
 
 `index.html` dosyasını modern bir tarayıcıda aç. Zambak yavaş ve kesintisiz biçimde sallanır; sayfa telefon ve masaüstü ekranlarına uyum sağlar.
 
-### GitHub Pages ile yayımlama
+### Render ile yayımlama
 
-GitHub Pages, `.github/workflows/pages.yml` iş akışıyla `main` dalına yapılan her güncellemede siteyi yayımlar. Sayfa adresi `https://KULLANICI.github.io/DEPO/` biçimindedir.
+Render statik site ayarları `main` dalındaki kök `index.html` dosyasını yayımlar. Her yeni commit otomatik olarak yeniden yayımlanır.
 
 Fotoğraf: [Pedro Vit / Unsplash](https://unsplash.com/photos/a-single-white-lily-with-a-dark-background-bVlqpaSADj8), Unsplash Lisansı.
 
