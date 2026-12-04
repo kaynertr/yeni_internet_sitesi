@@ -2,42 +2,65 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#030305">
-  <title>Beyaz Zambak</title>
+  <meta name="description" content="Siyah fonda yavaşça sallanan beyaz zambak ve orkide demetleri.">
+  <title>Beyaz Çiçekler</title>
   <style>
     :root {
       color-scheme: dark;
       background: #030305;
+      font-synthesis: none;
     }
 
     * { box-sizing: border-box; }
 
     html, body {
       width: 100%;
+      height: 100%;
       min-width: 240px;
-      min-height: 100%;
       margin: 0;
+      background: #030305;
+      overscroll-behavior: none;
     }
 
-    body {
-      min-height: 100svh;
-      overflow: hidden;
+    body { overflow: hidden; }
+
+    .gallery {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
       background: #030305;
     }
 
-    main {
-      min-height: 100svh;
-      width: 100%;
+    .gallery::-webkit-scrollbar { display: none; }
+
+    .scene {
+      position: relative;
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
       display: grid;
       place-items: center;
       overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
       background: #030305;
     }
 
     .bouquet {
       position: relative;
       width: min(94vw, 650px);
+      height: min(94vh, 975px);
       height: min(94svh, 975px);
       overflow: hidden;
       isolation: isolate;
@@ -121,13 +144,48 @@
       79% { transform: rotate(-0.2deg) translate3d(0, 0, 0); }
     }
 
-    @media (max-width: 520px) {
-      .bouquet {
-        width: 100vw;
-        height: 92svh;
-      }
+    .swipe-cue {
+      position: fixed;
+      z-index: 10;
+      top: 50%;
+      right: max(20px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255, 255, 255, 0.88);
+      font: 400 13px/1.2 system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate3d(12px, -50%, 0);
+      pointer-events: none;
+      transition: opacity 500ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
+    }
 
+    .swipe-cue.is-visible {
+      opacity: 1;
+      transform: translate3d(0, -50%, 0);
+    }
+
+    .swipe-cue.is-hiding { opacity: 0; transform: translate3d(10px, -50%, 0); }
+
+    .swipe-cue svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      animation: cue-nudge 1.2s ease-in-out infinite;
+    }
+
+    @keyframes cue-nudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 520px) {
+      .bouquet { width: 100vw; height: 92vh; height: 92svh; }
       .stem { object-position: 76% center; }
+      .swipe-cue { right: max(14px, env(safe-area-inset-right)); gap: 6px; font-size: 12px; }
+      .swipe-cue svg { width: 18px; height: 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -135,19 +193,69 @@
       .stem--middle-left { animation-duration: 32s; }
       .stem--middle-right { animation-duration: 25s; }
       .stem--right { animation-duration: 30s; }
+      .swipe-cue svg { animation-duration: 2.4s; }
     }
   </style>
 </head>
 <body>
-  <main aria-hidden="true">
-    <div class="bouquet">
-      <img class="bouquet-photo" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
-      <img class="stem stem--left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
-      <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-      <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-      <img class="stem stem--right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
-    </div>
+  <main class="gallery" id="gallery" aria-label="Çiçekler">
+    <section class="scene" aria-label="Beyaz zambak demeti">
+      <div class="bouquet" aria-hidden="true">
+        <img class="bouquet-photo" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
+        <img class="stem stem--left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" fetchpriority="high">
+        <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
+        <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
+        <img class="stem stem--right" src="https://images.unsplash.com/photo-1779825873878-defdaa45f0a9?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" decoding="async">
+      </div>
+    </section>
+    <section class="scene" aria-label="Beyaz orkide demeti">
+      <div class="bouquet" aria-hidden="true">
+        <img class="bouquet-photo" src="https://images.unsplash.com/photo-1648066258914-6c5b207a0aa7?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
+        <img class="stem stem--left" src="https://images.unsplash.com/photo-1648066258914-6c5b207a0aa7?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
+        <img class="stem stem--middle-left" src="https://images.unsplash.com/photo-1648066258914-6c5b207a0aa7?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
+        <img class="stem stem--middle-right" src="https://images.unsplash.com/photo-1648066258914-6c5b207a0aa7?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
+        <img class="stem stem--right" src="https://images.unsplash.com/photo-1648066258914-6c5b207a0aa7?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800" alt="" loading="lazy">
+      </div>
+    </section>
   </main>
+  <div class="swipe-cue" id="swipeCue" aria-hidden="true">
+    <span>Yana kaydır</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const gallery = document.getElementById('gallery');
+      const cue = document.getElementById('swipeCue');
+      let cueHideTimer;
+      let cueDismissTimer;
+
+      const hideCue = () => {
+        clearTimeout(cueHideTimer);
+        clearTimeout(cueDismissTimer);
+        cue.classList.add('is-hiding');
+        cue.classList.remove('is-visible');
+      };
+
+      cueHideTimer = window.setTimeout(() => {
+        cue.classList.remove('is-hiding');
+        cue.classList.add('is-visible');
+        cueDismissTimer = window.setTimeout(hideCue, 4200);
+      }, 10000);
+
+      gallery.addEventListener('scroll', hideCue, { passive: true, once: true });
+
+      window.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        hideCue();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextLeft = Math.max(0, Math.min(gallery.scrollWidth - gallery.clientWidth, gallery.scrollLeft + direction * gallery.clientWidth));
+        gallery.scrollTo({ left: nextLeft, behavior: 'smooth' });
+      });
+    })();
+  </script>
 </body>
 </html>
 
