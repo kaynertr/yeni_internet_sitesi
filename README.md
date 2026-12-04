@@ -1,6 +1,8 @@
-# Beyaz Zambak Demeti
+# Beyaz Zambak ve Orkide
 
-Siyah fonda gerçek bir beyaz zambak demeti gösterir. Demetteki dört ayrı katman farklı hız ve yönde yavaşça hareket eder; sayfada yazı, menü veya kontrol yoktur. Fotoğraf Unsplash üzerinden yüklendiğinden internet bağlantısı gerekir.
+Siyah fonda beyaz zambak ve orkide demetlerini gösteren iki kaydırılabilir, tek ekranlı görünüm. Çiçek katmanları yavaş ve kesintisiz biçimde farklı yönlerde sallanır. İlk açılıştan 10 saniye sonra sağ tarafta kısa süreli bir kaydırma işareti belirir. Dokunmatik ekranda yana kaydırabilir veya klavyedeki sağ/sol okları kullanabilirsin.
+
+Fotoğraflar Unsplash üzerinden yüklendiğinden internet bağlantısı gerekir. [Zambak fotoğrafı](https://unsplash.com/photos/several-elegant-white-lilies-blooming-against-a-dark-background-3zKy3HDcoJo) Guillermo Ribbeck Vejar tarafından; [orkide fotoğrafı](https://unsplash.com/photos/a-group-of-white-flowers-on-a-black-background-B6KJYYnWBv4) Jan Kopřiva tarafından çekilmiştir. Her iki fotoğraf da Unsplash Lisansı ile sunulur.
 
 ## Yerelde açma
 
@@ -14,7 +16,5 @@ Ardından `http://localhost:8000` adresini aç.
 
 ## Render ile yayımlama
 
-Render, `main` dalındaki kök `index.html` ve `assets/` klasörünü kullanır. Yeni GitHub commit'leri otomatik olarak yayımlanır.
-
-Fotoğraf: [Guillermo Ribbeck Vejar / Unsplash](https://unsplash.com/photos/several-elegant-white-lilies-blooming-against-a-dark-background-3zKy3HDcoJo), Unsplash Lisansı.
+Render, `main` dalındaki kök `index.html` dosyasını yayımlar. Yeni GitHub commit'leri otomatik olarak yayımlanır.
 
